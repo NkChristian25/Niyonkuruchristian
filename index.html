@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niyonkuru Christian | Communications Director</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#fff;--muted:#cbd5e1;--accent:#38bdf8;--accent2:#f59e0b}
+  [data-theme="light"]{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent2:#d97706}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;transition:.3s;overflow-x:hidden}
+  header{padding:18px 8%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.1)}
+  .logo{font-size:22px;font-weight:800}.logo span{color:var(--accent)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
+  nav a:hover{color:var(--accent)}
+  #themeBtn{background:var(--card);color:var(--text);border:1px solid var(--accent);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:16px}
+  .menu-btn{display:none;font-size:24px;cursor:pointer}
+  .hero{padding:70px 8% 50px;display:flex;flex-wrap:wrap;align-items:center;gap:40px;min-height:85vh}
+  .hero-text{flex:1;min-width:280px}
+  .badge{background:var(--card);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:13px;display:inline-block;margin-bottom:15px}
+  .hero-text h1{font-size:52px;line-height:1.05}
+  .hero-text h1 span{color:var(--accent)}
+  .typing{color:var(--accent2);font-size:22px;font-weight:700;min-height:32px;margin-top:10px}
+  .hero-text p{margin:18px 0;color:var(--muted);max-width:550px}
+  .btn{background:var(--accent);color:#fff;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:700;display:inline-block;transition:.3s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(56,189,248,.4)}
+  .btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent;margin-left:10px}
+  .hero-img{flex:0 0 340px;text-align:center}
+  .hero-img img{width:320px;hobject-fit:cover;border-radius:50%;border:6p x solid var(--accent);animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  section{padding:70px 8%}
+  h2.title{text-align:center;font-size:34px;margin-bottom:10px} h2.title span{color:var(--accent)}
+  .sub{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 35px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);padding:28px;border-radius:18px;transition:.3s;opacity:0;transform:translateY(30px)}
+  .card.visible{opacity:1;transform:translateY(0)}
+  .card:hover{transform:translateY(-8px)}
+  .card i{font-size:32px;color:var(--accent);margin-bottom:12px}
+  .card h3{margin-bottom:8px} .card p{color:var(--muted);font-size:14px}
+  .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;text-align:center;margin-top:30px}
+  .stat{background:var(--card);padding:20px 30px;border-radius:15px;min-width:150px}
+  .stat b{font-size:28px;color:var(--accent);display:block}
+  .project img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+  .tag{display:inline-block;background:var(--bg);padding:4px 10px;border-radius:15px;font-size:12px;margin:4px 4px 0 0;color:var(--muted)}
+  .map-box{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .map-box iframe{width:100%;height:350px;border:0;display:block}
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+  .contact-info p{margin:12px 0;color:var(--muted)} .contact-info i{color:var(--accent);margin-right:10px;width:20px}
+  .socials{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .socials a{width:45px;height:45px;background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:19px;text-decoration:none;transition:.3s}
+  .socials a:hover{background:var(--accent);color:#fff;transform:translateY(-4px)}
+  form input,form textarea{width:100%;padding:13px;margin-bottom:12px;border-radius:10px;border:1px solid #ccc;background:var(--card);color:var(--text);outline:none}
+  footer{text-align:center;padding:25px;color:var(--muted);font-size:14px}
+  .whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:200;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+  #backToTop{position:fixed;bottom:85px;right:20px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:20px;cursor:pointer;z-index:200;display:none;align-items:center;justify-content:center;box-shadow:0 5px 20px rgba(0,0,0,.3);transition:.3s}
+  #backToTop:hover{transform:translateY(-4px)}
+  #backToTop.show{display:flex}
+  @media(max-width:768px){nav{position:fixed;top:70px;right:-100%;flex-direction:column;background:var(--card);width:220px;padding:20px;transition:.3s;border-radius:12px} nav.active{right:15px} .menu-btn{display:block} .hero-text h1{font-size:38px} .hero-img{width:   
+  360;
+  } .hero-img img{width:50%; height: 50%;} .contact-wrap{grid-template-columns:1fr} .btn-outline{margin-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Niyonkuru<span>.</span></div>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#location">Location</a><a href="#contact">Contact</a>
+    <button id="themeBtn" title="Toggle theme">🌙</button>
+  </nav>
+  <div class="menu-btn" id="menuBtn">☰</div>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-text">
+    <span class="badge">📍 Rwamwanja, Uganda</span>
+    <h1>Hello, I'm<br><span>Niyonkuru Christian</span></h1>
+    <div class="typing" id="typing"></div>
+    <p>Communications Director at <b><a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--accent);text-decoration:none">Refugee Innovation Centre</a></b>. I tell powerful stories, build brands, and connect communities through strategic communication, media and digital storytelling.</p>
+    <a href="#work" class="btn">View My Work</a>
+    <a href="https://refugeeinnovationcentre.org" target="_blank" class="btn btn-outline">Visit RIC 🌍</a>
+    <div class="socials">
+      <a href="https://instagram.com/nkchristian25" target="_blank" title="Instagram @nkchristian25"><i class="fab fa-instagram"></i></a>
+      <a href="https://x.com/nk25christian" target="_blank" title="Twitter / X @nk25christian"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/niyonkuru-christian" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://youtube.com/" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://wa.me/256766191171" target="_blank" title="WhatsApp +256766191171"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:nkchristian2005@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://refugeeinnovationcentre.org" target="_blank" title="Refugee Innovation Centre"><i class="fas fa-globe"></i></a>
+    </div>
+    <p style="font-size:14px;margin-top:12px;color:var(--muted)">IG: @nkchristian25 &nbsp;|&nbsp; X: @nk25christian</p>
+  </div>
+  <div class="hero-img"><img src="/0e4109f2-2276-cf26-9a.jpeg" alt="Niyonkuru Christian"></div>
+</div>
+
+<section id="about">
+  <h2 class="title">About <span>Me</span></h2>
+  <p class="sub">I use communication to create change. Based in Rwamwanja Refugee Settlement, I lead communications that amplify refugee voices, showcase innovation, and build partnerships.</p>
+  <p style="text-align:center;margin-top:-15px;margin-bottom:25px;color:var(--muted)">Currently at: <a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none">refugeeinnovationcentre.org →</a></p>
+  <div class="stats">
+    <div class="stat"><b><span class="counter" data-target="50">0</span>+</b>Stories Told</div>
+    <div class="stat"><b><span class="counter" data-target="20">0</span>+</b>Projects Covered</div>
+    <div class="stat"><b><span class="counter" data-target="5">0</span>+</b>Years Experience</div>
+    <div class="stat"><b><span class="counter" data-target="100">0</span>%</b>Commitment</div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="title">What I <span>Do</span></h2>
+  <div class="grid">
+    <div class="card"><i class="fas fa-bullhorn"></i><h3>Strategic Communications</h3><p>Communication plans, branding, messaging and campaigns for NGOs & community projects.</p></div>
+    <div class="card"><i class="fas fa-pen-nib"></i><h3>Storytelling & Content</h3><p>Human-interest stories, press releases, newsletters, blogs and social media content.</p></div>
+    <div class="card"><i class="fas fa-camera"></i><h3>Media & Photography</h3><p>Photo, video, interviews and field coverage that bring impact to life.</p></div>
+    <div class="card"><i class="fas fa-share-nodes"></i><h3>Social Media Management</h3><p>Growing pages, creating designs, reels and engaging communities online.</p></div>
+    <div class="card"><i class="fas fa-laptop-code"></i><h3>Web & Digital</h3><p>Websites, Google Maps presence, email campaigns and digital visibility.</p></div>
+    <div class="card"><i class="fas fa-people-group"></i><h3>Community Engagement</h3><p>Working with youth, refugees and partners to build trust and participation.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="title">My <span>Work</span></h2>
+  <p class="sub">Work from <a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:700">Refugee Innovation Centre - Rwamwanja</a></p>
+  <div class="grid">
+    <div class="card project"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="Project"><h3>Refugee Innovation Stories</h3><p>Documenting innovations and success stories from refugees in Rwamwanja.</p><span class="tag">Storytelling</span><span class="tag">Media</span></div>
+    <div class="card project"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600" alt="Project"><h3>Community Campaigns</h3><p>Awareness campaigns on education, health, youth empowerment and protection.</p><span class="tag">Campaign</span><span class="tag">Advocacy</span></div>
+    <div class="card project"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600" alt="Project"><h3>Brand & Digital Growth</h3><p>Building the online presence of Refugee Innovation Centre across platforms.</p><span class="tag">Branding</span><span class="tag">Social Media</span></div>
+  </div>
+  <p style="text-align:center;margin-top:25px"><a href="https://refugeeinnovationcentre.org" target="_blank" class="btn">Explore Refugee Innovation Centre →</a></p>
+</section>
+
+<section id="location">
+  <h2 class="title">Find <span>Me</span></h2>
+  <p class="sub">Refugee Innovation Centre — Rwamwanja Refugee Settlement, Kamwenge District, Uganda</p>
+  <div class="map-box">
+    <iframe src="https://www.google.com/maps?q=Rwamwanja%20Refugee%20Settlement%2C%20Uganda&output=embed" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p style="text-align:center;margin-top:15px"><a href="https://www.google.com/maps/search/?api=1&query=Rwamwanja+Refugee+Settlement+Uganda" target="_blank" style="color:var(--accent)">📍 Open in Google Maps →</a> &nbsp;|&nbsp; <a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--accent)">🌍 refugeeinnovationcentre.org</a></p>
+</section>
+
+<section id="contact">
+  <h2 class="title">Contact <span>Me</span></h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Let's work together</h3>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:nkchristian2005@gmail.com" style="color:var(--text);text-decoration:none">nkchristian2005@gmail.com</a></p>
+      <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/256766191171" target="_blank" style="color:var(--text);text-decoration:none">+256 766 191 171</a></p>
+      <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/nkchristian25" target="_blank" style="color:var(--text);text-decoration:none">@nkchristian25</a></p>
+      <p><i class="fab fa-x-twitter"></i> <a href="https://x.com/nk25christian" target="_blank" style="color:var(--text);text-decoration:none">@nk25christian</a></p>
+      <p><i class="fas fa-globe"></i> <a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--text);text-decoration:none">refugeeinnovationcentre.org</a></p>
+      <p><i class="fas fa-location-dot"></i> Rwamwanja, Kamwenge, Uganda</p>
+      <p><i class="fas fa-briefcase"></i> Communications Director - Refugee Innovation Centre</p>
+      <div class="socials">
+        <a href="https://instagram.com/nkchristian25" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/nk25christian" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/niyonkuru-christian" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/256766191171" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:nkchristian2005@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://refugeeinnovationcentre.org" target="_blank"><i class="fas fa-globe"></i></a>
+      </div>
+    </div>
+    <form onsubmit="sendMail(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="msg" rows="4" placeholder="Your Message" required></textarea>
+      <button class="btn" type="submit" style="border:none;cursor:pointer;width:100%">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 Niyonkuru Christian — Communications Director, <a href="https://refugeeinnovationcentre.org" target="_blank" style="color:var(--accent)">Refugee Innovation Centre</a> | Rwamwanja, Uganda</footer>
+
+<a class="whatsapp" href="https://wa.me/256766191171" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button id="backToTop" title="Back to Top">↑</button>
+
+<script>
+  // Theme Toggle
+  const themeBtn=document.getElementById('themeBtn');
+  function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('theme',t)}
+  themeBtn.onclick=()=>{setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
+  setTheme(localStorage.getItem('theme')||'dark');
+
+  // Mobile Menu
+  const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+  menuBtn.onclick=()=>nav.classList.toggle('active');
+  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>nav.classList.remove('active'));
+
+  // Back To Top - appears after scrolling 400px
+  const backToTop=document.getElementById('backToTop');
+  window.addEventListener('scroll',()=>{ if(window.scrollY > 400){backToTop.classList.add('show')} else {backToTop.classList.remove('show')} });
+  backToTop.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'})};
+
+  // Typing Animation
+  const words=["Communications Director","Storyteller","Content Creator","Social Media Strategist","Brand Builder"];
+  let wi=0,ci=0,del=false; const el=document.getElementById('typing');
+  function type(){let w=words[wi];el.textContent=w.substring(0,ci);if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1500);return}}else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)} type();
+
+  // Scroll Reveal + Counters
+  const cards=document.querySelectorAll('.card');
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:0.15});
+  cards.forEach(c=>obs.observe(c));
+  const counters=document.querySelectorAll('.counter');
+  const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){let t=+x.target.dataset.target,c=0;let iv=setInterval(()=>{c+=Math.ceil(t/40);if(c>=t){c=t;clearInterval(iv)}x.target.textContent=c},30);cObs.unobserve(x.target)}})});
+  counters.forEach(c=>cObs.observe(c));
+
+  // Contact Form -> Opens Email
+  function sendMail(e){e.preventDefault();const n=document.getElementById('name').value,m=document.getElementById('msg').value;window.location.href=`mailto:nkchristian2005@gmail.com?subject=Portfolio Contact from ${n}&body=${encodeURIComponent(m)}`;alert('Thanks '+n+'! Your email app will open now.')}
+</script>
+</body>
+</html>   
